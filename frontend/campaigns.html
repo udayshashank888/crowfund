@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Campaigns - FundRise</title>
+    <meta name="description" content="Discover amazing crowdfunding campaigns on FundRise. Support innovative projects and causes that matter to you.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981',
+                        accent: '#F59E0B',
+                        danger: '#EF4444'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="text-2xl font-bold text-primary">
+                            <i class="fas fa-rocket mr-2"></i>FundRise
+                        </a>
+                    </div>
+                    <div class="hidden md:ml-10 md:flex md:space-x-8">
+                        <a href="index.html" class="text-gray-500 hover:text-primary px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="campaigns.html" class="text-gray-900 hover:text-primary px-3 py-2 text-sm font-medium">Campaigns</a>
+                        <a href="dashboard.html" class="text-gray-500 hover:text-primary px-3 py-2 text-sm font-medium">Dashboard</a>
+                        <a href="about.html" class="text-gray-500 hover:text-primary px-3 py-2 text-sm font-medium">About</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="text-gray-500 hover:text-primary px-3 py-2 text-sm font-medium">Login</button>
+                    <button class="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-blue-700 transition duration-300">
+                        Start Campaign
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <section class="bg-gradient-to-r from-blue-600 to-purple-700 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Discover Amazing Campaigns</h1>
+            <p class="text-xl text-blue-100 mb-8 max-w-3xl mx-auto">
+                Support innovative projects, social causes, and creative endeavors from creators around the world.
+            </p>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="py-8 bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-6 items-center">
+                <div class="flex-1 max-w-md">
+                    <div class="relative">
+                        <input type="text" id="searchInput" placeholder="Search campaigns..." 
+                               class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary">
+                        <i class="fas fa-search absolute left-3 top-3.5 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <div class="flex flex-wrap gap-4">
+                    <select id="categoryFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary">
+                        <option value="">All Categories</option>
+                        <option value="technology">Technology</option>
+                        <option value="social">Social Causes</option>
+                        <option value="creative">Creative Projects</option>
+                        <option value="business">Business</option>
+                    </select>
+                    
+                    <select id="sortFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary">
+                        <option value="featured">Featured First</option>
+                        <option value="newest">Newest</option>
+                        <option value="ending-soon">Ending Soon</option>
+                        <option value="most-funded">Most Funded</option>
+                        <option value="most-supporters">Most Supporters</option>
+                    </select>
+                    
+                    <select id="statusFilter" class="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-primary">
+                        <option value="">All Status</option>
+                        <option value="active">Active</option>
+                        <option value="successful">Successful</option>
+                        <option value="featured">Featured</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campaign Stats -->
+    <section class="py-8 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="text-2xl font-bold text-primary mb-1" id="totalCampaigns">150+</div>
+                    <div class="text-gray-600 text-sm">Active Campaigns</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="text-2xl font-bold text-secondary mb-1" id="totalRaised">$2.5M+</div>
+                    <div class="text-gray-600 text-sm">Total Raised</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="text-2xl font-bold text-accent mb-1" id="totalSupporters">15K+</div>
+                    <div class="text-gray-600 text-sm">Supporters</div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="text-2xl font-bold text-purple-600 mb-1" id="successRate">89%</div>
+                    <div class="text-gray-600 text-sm">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campaigns Grid -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="campaignResults" class="mb-6">
+                <p class="text-gray-600">Showing <span id="resultsCount">24</span> campaigns</p>
+            </div>
+            
+            <div id="campaignGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Campaign cards will be loaded here -->
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="loadMoreBtn" class="bg-primary text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition duration-300">
+                    Load More Campaigns
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Signup -->
+    <section class="py-16 bg-gradient-to-r from-green-500 to-blue-600 text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-4">Stay Updated</h2>
+            <p class="text-xl mb-8 text-green-100">
+                Get notified about new campaigns and success stories
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center max-w-md mx-auto">
+                <input type="email" placeholder="Enter your email" 
+                       class="flex-1 px-4 py-3 rounded-lg text-gray-900 focus:outline-none">
+                <button class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition duration-300">
+                    Subscribe
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold text-primary mb-4">
+                        <i class="fas fa-rocket mr-2"></i>FundRise
+                    </h3>
+                    <p class="text-gray-400 mb-4">
+                        Empowering creators and innovators to turn their dreams into reality.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">For Creators</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Start a Campaign</a></li>
+                        <li><a href="#" class="hover:text-white">Campaign Tips</a></li>
+                        <li><a href="#" class="hover:text-white">Success Stories</a></li>
+                        <li><a href="#" class="hover:text-white">Creator Resources</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">For Supporters</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white">Discover Campaigns</a></li>
+                        <li><a href="#" class="hover:text-white">How to Support</a></li>
+                        <li><a href="#" class="hover:text-white">Safety & Security</a></li>
+                        <li><a href="#" class="hover:text-white">Community Guidelines</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="about.html" class="hover:text-white">About Us</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                        <li><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2025 FundRise. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="campaigns.js"></script>
+</body>
+</html>
